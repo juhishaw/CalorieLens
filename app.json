@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "CalorieLens",
+    "slug": "CalorieLens",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.juhishaw.calorielens"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1F9D63",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CalorieLens uses your photos to estimate calories in your meals.",
+          "cameraPermission": "CalorieLens uses the camera to photograph meals and estimate calories."
+        }
+      ],
+      "expo-font",
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "CalorieLens reads your height and weight from Apple Health to calculate your BMI.",
+          "NSHealthUpdateUsageDescription": "CalorieLens saves the weight and BMI you enter to Apple Health."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "CalorieLens uses the camera to scan food barcodes and photograph meals.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "scheme": "calorielens"
+  }
+}
